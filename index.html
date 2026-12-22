@@ -662,7 +662,7 @@ html, body {
         <div class="ctrl-label"><span>Chỉ tiêu hiển thị — Sông Đà (153 TLV)</span></div>
         <select id="daMetricSelect" class="select-ctrl">
           <option value="QCVN_CLASS_4P">Phân hạng QCVN 08:2023 (4 thông số)</option>
-          <option value="VN_WQI_3GRP">Chỉ số VN_WQI suy diễn (3 nhóm)</option>
+          <option value="VN_WQI_3GRP">Chỉ số VN_WQI tính toán (3 nhóm)</option>
           <option value="GROUP_CODE">Phân vùng độ tin cậy (Nhóm A / B1 / B2 / C)</option>
           <option value="S_MAX">Độ tương đồng cực đại S_max</option>
           <option value="FINAL_BOD5">Nồng độ BOD₅ (mg/L)</option>
@@ -697,7 +697,7 @@ html, body {
           <span class="layer-count">153</span>
         </label>
         <label class="layer-item">
-          <span class="layer-left"><input type="checkbox" id="chkThaoPoly" checked /><span class="swatch" style="background:#10b981;border:1px solid #047857;"></span><span class="layer-name">Tiểu lưu vực Sông Thao</span></span>
+          <span class="layer-left"><input type="checkbox" id="chkThaoPoly" /><span class="swatch" style="background:#10b981;border:1px solid #047857;"></span><span class="layer-name">Tiểu lưu vực Sông Thao</span></span>
           <span class="layer-count">41</span>
         </label>
         <label class="layer-item">
@@ -705,11 +705,11 @@ html, body {
           <span class="layer-count">219</span>
         </label>
         <label class="layer-item">
-          <span class="layer-left"><input type="checkbox" id="chkThaoRivers" checked /><span class="swatch" style="background:#0284c7;height:2px;border-radius:1px;"></span><span class="layer-name">Mạng lưới sông Sông Thao (VN)</span></span>
+          <span class="layer-left"><input type="checkbox" id="chkThaoRivers" /><span class="swatch" style="background:#0284c7;height:2px;border-radius:1px;"></span><span class="layer-name">Mạng lưới sông Sông Thao (VN)</span></span>
           <span class="layer-count">36</span>
         </label>
         <label class="layer-item">
-          <span class="layer-left"><input type="checkbox" id="chkShared5" checked /><span class="swatch" style="background:transparent;border:2px dashed #0f4c81;"></span><span class="layer-name">5 TLV giáp ranh LC–YB</span></span>
+          <span class="layer-left"><input type="checkbox" id="chkShared5" /><span class="swatch" style="background:transparent;border:2px dashed #0f4c81;"></span><span class="layer-name">5 TLV giáp ranh LC–YB</span></span>
           <span class="layer-count">5</span>
         </label>
         <label class="layer-item">
@@ -717,7 +717,7 @@ html, body {
           <span class="layer-count">20</span>
         </label>
         <label class="layer-item">
-          <span class="layer-left"><input type="checkbox" id="chkPriorityThao" checked /><span class="swatch" style="background:transparent;border:2px solid #ea580c;"></span><span class="layer-name">Ưu tiên bổ sung trạm Thao (Chỉ C)</span></span>
+          <span class="layer-left"><input type="checkbox" id="chkPriorityThao" /><span class="swatch" style="background:transparent;border:2px solid #ea580c;"></span><span class="layer-name">Ưu tiên bổ sung trạm Thao (Chỉ C)</span></span>
           <span class="layer-count">7</span>
         </label>
       </div>
@@ -726,7 +726,7 @@ html, body {
       <div class="ctrl-section">
         <div class="ctrl-label"><span>Lớp điểm quan trắc &amp; Xả thải</span></div>
         <label class="layer-item">
-          <span class="layer-left"><input type="checkbox" id="chkDaLotic" checked /><span class="swatch swatch-circle" style="background:#0f172a;border:1.5px solid #fff;"></span><span class="layer-name">Quan trắc nước chảy Đà (LOTIC)</span></span>
+          <span class="layer-left"><input type="checkbox" id="chkDaLotic" /><span class="swatch swatch-circle" style="background:#0f172a;border:1.5px solid #fff;"></span><span class="layer-name">Quan trắc nước chảy Đà (LOTIC)</span></span>
           <span class="layer-count">101</span>
         </label>
         <label class="layer-item">
@@ -734,11 +734,11 @@ html, body {
           <span class="layer-count">15</span>
         </label>
         <label class="layer-item">
-          <span class="layer-left"><input type="checkbox" id="chkYbWqi" checked /><span class="swatch swatch-circle" style="background:#047857;border:1.5px solid #fff;"></span><span class="layer-name">Quan trắc GPS Yên Bái (2021–24)</span></span>
+          <span class="layer-left"><input type="checkbox" id="chkYbWqi" /><span class="swatch swatch-circle" style="background:#047857;border:1.5px solid #fff;"></span><span class="layer-name">Quan trắc GPS Yên Bái (2021–24)</span></span>
           <span class="layer-count">34</span>
         </label>
         <label class="layer-item">
-          <span class="layer-left"><input type="checkbox" id="chkLcLandmark" checked /><span class="swatch-tri"></span><span class="layer-name">Mốc rõ Lào Cai (Chỉ Tuyến A)</span></span>
+          <span class="layer-left"><input type="checkbox" id="chkLcLandmark" /><span class="swatch-tri"></span><span class="layer-name">Mốc rõ Lào Cai (Chỉ Tuyến A)</span></span>
           <span class="layer-count">32</span>
         </label>
         <label class="layer-item">
@@ -984,7 +984,7 @@ const thaoLayer = L.geoJSON(APP_DATA.thao41, {
     layer.bindTooltip(`<b>${f.properties.Ma_tieu_lu}</b> (${f.properties.Vung_Dia_Ly})<br/>WQI TB: ${fmtNum(f.properties.A_WQI_Mean,1)} | Q thải: ${fmtNum(f.properties.C_Q_XaThai_m3ngay_Tong,0)} m³/ng`, { sticky: true });
     layer.on("click", () => selectPolygon(layer, f.properties, "thao"));
   }
-}).addTo(map);
+});
 
 // River network layers (clipped to Vietnam territory, uniform thin stroke)
 const daRiversLayer = L.geoJSON(APP_DATA.daRivers, {
@@ -1008,14 +1008,14 @@ const thaoRiversLayer = L.geoJSON(APP_DATA.thaoRivers, {
   onEachFeature: (f, layer) => {
     layer.bindTooltip(`<b>Mạng lưới sông Sông Thao</b><br/>Bậc Strahler: ${f.properties.Strahler ?? "—"}`, { sticky: true });
   }
-}).addTo(map);
+});
 
 // Highlight overlays (Shared 5, Priority Da 20, Priority Thao 7)
 const shared5Layer = L.geoJSON(APP_DATA.thao41, {
   filter: f => f.properties.Zone_Code === "Shared_LC_YB",
   interactive: false,
   style: { fill: false, color: "#0f4c81", weight: 2.2, dashArray: "5,4" }
-}).addTo(map);
+});
 
 const priorityDaLayer = L.geoJSON(APP_DATA.da153, {
   filter: f => f.properties.GROUP_CODE === "Nhom_B2_ThamKhao" || f.properties.GROUP_CODE === "Nhom_C_KhongNoiSuy",
@@ -1027,10 +1027,10 @@ const priorityThaoLayer = L.geoJSON(APP_DATA.thao41, {
   filter: f => f.properties.MaTran_DoPhu_AC === "Chỉ có Tuyến C (Xả thải)",
   interactive: false,
   style: { fill: false, color: "#ea580c", weight: 2.4 }
-}).addTo(map);
+});
 
-// Point Layers
-const daLoticGrp = L.layerGroup().addTo(map);
+// Point Layers (all default OFF)
+const daLoticGrp = L.layerGroup();
 const daLenticGrp = L.layerGroup();
 APP_DATA.daPts.forEach(p => {
   const m = L.circleMarker([p.lat, p.lon], {
@@ -1045,8 +1045,8 @@ APP_DATA.daPts.forEach(p => {
   (p.lentic ? daLenticGrp : daLoticGrp).addLayer(m);
 });
 
-const ybWqiGrp = L.layerGroup().addTo(map);
-const lcLandmarkGrp = L.layerGroup().addTo(map);
+const ybWqiGrp = L.layerGroup();
+const lcLandmarkGrp = L.layerGroup();
 APP_DATA.thaoWqi.forEach(p => {
   if (p.src === "YenBai_GPS") {
     const m = L.circleMarker([p.lat, p.lon], {
@@ -1141,7 +1141,7 @@ function showDaSubbasin(p) {
       <tr><th>Diện tích / Cao độ TB</th><td>${fmtNum(p.TLV_AREA_KM2,1)} km² | ${fmtNum(p.TLV_Z_MEAN,0)} m</td></tr>
       <tr><th>Độ dốc / Bậc Strahler</th><td>${fmtNum(p.TLV_SLOPE,1)}° | Bậc ${p.STRAHLER ?? "—"}</td></tr>
       <tr><th>Độ tương đồng S_max / k_eff</th><td>${fmtNum(p.S_MAX,3)} | ${fmtNum(p.K_EFF,2)}</td></tr>
-      <tr><th>VN_WQI suy diễn (3 nhóm)</th><td><strong>${fmtNum(p.VN_WQI_3GRP,1)}</strong></td></tr>
+      <tr><th>VN_WQI tính toán (3 nhóm)</th><td><strong>${fmtNum(p.VN_WQI_3GRP,1)}</strong></td></tr>
       <tr><th>BOD₅ / COD (mg/L)</th><td>${fmtNum(p.FINAL_BOD5,2)} / ${fmtNum(p.FINAL_COD,2)}</td></tr>
       <tr><th>TSS / NH₄⁺ (mg/L)</th><td>${fmtNum(p.FINAL_TSS,2)} / ${fmtNum(p.FINAL_NH4,3)}</td></tr>
       <tr><th>DO (mg/L) / pH</th><td>${fmtNum(p.FINAL_DO,2)} / ${fmtNum(p.FINAL_PH,2)}</td></tr>
@@ -1257,7 +1257,7 @@ function updateLegend() {
     } else if (currentDaMetric === "GROUP_CODE") {
       html += rowLeg("#15803d","Nhóm A: Thực đo trực tiếp (55)") + rowLeg("#0284c7","Nhóm B1: Tin cậy cao (78)") + rowLeg("#f59e0b","Nhóm B2: Tham khảo (17)") + rowLeg("#dc2626","Nhóm C: Không nội suy (3)");
     } else if (currentDaMetric === "VN_WQI_3GRP") {
-      html += rowLeg("#16a34a","Rất tốt (91–100)") + rowLeg("#38bdf8","Tốt (76–90)") + rowLeg("#f59e0b","Trung bình (51–75)") + rowLeg("#dc2626","Kém (<51)");
+      html += rowLeg("#16a34a","Rất tốt (91–100)") + rowLeg("#38bdf8","Tốt (76–90)") + rowLeg("#f59e0b","Trung bình (51–75)") + rowLeg("#dc2626","Kém (<51)") + rowLeg("#e2e8f0","Không đủ cơ sở tính toán (36 TLV)");
     } else if (currentDaMetric === "S_MAX") {
       html += rowLeg("#0f4c81","≥ 0,80 (Rất cao)") + rowLeg("#38bdf8","0,65 – 0,80 (Cao)") + rowLeg("#fbbf24","0,55 – 0,65 (Trung bình)") + rowLeg("#dc2626","< 0,55 (Ngoài AOA)");
     } else {
