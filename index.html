@@ -693,20 +693,20 @@ html, body {
       <div class="ctrl-section">
         <div class="ctrl-label"><span>Lớp vùng &amp; Ưu tiên giám sát</span></div>
         <label class="layer-item">
-          <span class="layer-left"><input type="checkbox" id="chkDaPoly" checked /><span class="swatch" style="background:#3b82f6;border:1px solid #1d4ed8;"></span><span class="layer-name">Tiểu lưu vực Sông Đà</span></span>
-          <span class="layer-count">152</span>
-        </label>
-        <label class="layer-item">
-          <span class="layer-left"><input type="checkbox" id="chkThaoPoly" /><span class="swatch" style="background:#10b981;border:1px solid #047857;"></span><span class="layer-name">Tiểu lưu vực Sông Thao</span></span>
-          <span class="layer-count">41</span>
-        </label>
-        <label class="layer-item">
           <span class="layer-left"><input type="checkbox" id="chkDaRivers" checked /><span class="swatch" style="background:#0284c7;height:2px;border-radius:1px;"></span><span class="layer-name">Mạng lưới sông Sông Đà (VN)</span></span>
           <span class="layer-count">211</span>
         </label>
         <label class="layer-item">
           <span class="layer-left"><input type="checkbox" id="chkThaoRivers" /><span class="swatch" style="background:#0284c7;height:2px;border-radius:1px;"></span><span class="layer-name">Mạng lưới sông Sông Thao (VN)</span></span>
           <span class="layer-count">36</span>
+        </label>
+        <label class="layer-item">
+          <span class="layer-left"><input type="checkbox" id="chkDaPoly" checked /><span class="swatch" style="background:#3b82f6;border:1px solid #1d4ed8;"></span><span class="layer-name">Tiểu lưu vực Sông Đà</span></span>
+          <span class="layer-count">152</span>
+        </label>
+        <label class="layer-item">
+          <span class="layer-left"><input type="checkbox" id="chkThaoPoly" /><span class="swatch" style="background:#10b981;border:1px solid #047857;"></span><span class="layer-name">Tiểu lưu vực Sông Thao</span></span>
+          <span class="layer-count">41</span>
         </label>
         <label class="layer-item">
           <span class="layer-left"><input type="checkbox" id="chkShared5" /><span class="swatch" style="background:transparent;border:2px dashed #0f4c81;"></span><span class="layer-name">5 TLV giáp ranh LC–YB</span></span>
@@ -986,27 +986,46 @@ const thaoLayer = L.geoJSON(APP_DATA.thao41, {
   }
 });
 
-// River network layers (clipped to Vietnam territory, uniform thin stroke)
+// River network layers (clipped to Vietnam territory, uniform thin stroke, always above polygons)
+map.createPane("riverPane");
+map.getPane("riverPane").style.zIndex = 430;
+const riverRenderer = L.canvas({ pane: "riverPane" });
+
 const daRiversLayer = L.geoJSON(APP_DATA.daRivers, {
-  style: () => ({
-    color: "#0284c7",
-    weight: 0.9,
-    opacity: 0.78
-  }),
+  pane: "riverPane",
+  renderer: riverRenderer,
+  style: f => {
+    const isMain = Number(f.properties.Strahler) === 1;
+    return {
+      color: isMain ? "#0369a1" : "#0284c7",
+      weight: isMain ? 2.2 : 0.9,
+      opacity: isMain ? 0.95 : 0.72
+    };
+  },
   onEachFeature: (f, layer) => {
-    const nm = f.properties.Rivers_Str ? `<b>${f.properties.Rivers_Str}</b>` : "Nhánh sông Sông Đà";
+    const isMain = Number(f.properties.Strahler) === 1;
+    const nm = isMain
+      ? "<b>Sông Đà (Dòng chính)</b>"
+      : (f.properties.Rivers_Str ? `<b>${f.properties.Rivers_Str}</b>` : "Nhánh sông Sông Đà");
     layer.bindTooltip(`${nm}<br/>Bậc Strahler: ${f.properties.Strahler ?? "—"}`, { sticky: true });
   }
 }).addTo(map);
 
 const thaoRiversLayer = L.geoJSON(APP_DATA.thaoRivers, {
-  style: () => ({
-    color: "#0284c7",
-    weight: 0.9,
-    opacity: 0.78
-  }),
+  pane: "riverPane",
+  renderer: riverRenderer,
+  style: f => {
+    const isMain = Number(f.properties.Strahler) === 4;
+    return {
+      color: isMain ? "#0369a1" : "#0284c7",
+      weight: isMain ? 2.2 : 0.9,
+      opacity: isMain ? 0.95 : 0.72
+    };
+  },
   onEachFeature: (f, layer) => {
-    layer.bindTooltip(`<b>Mạng lưới sông Sông Thao</b><br/>Bậc Strahler: ${f.properties.Strahler ?? "—"}`, { sticky: true });
+    const isMain = Number(f.properties.Strahler) === 4;
+    const nm = isMain ? "<b>Sông Thao (Dòng chính)</b>" : "<b>Nhánh sông Sông Thao</b>";
+    layer.bindTooltip(`${nm}<br/>Bậc Strahler: ${f.properties.Strahler ?? "—"}`, { sticky: true });
   }
 });
 
